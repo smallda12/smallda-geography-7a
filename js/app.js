@@ -1,3 +1,4 @@
+import { enhanceReader } from "./reader.js";
 import { CURRICULUM } from "../data/curriculum.js";
 import { GEO_G1 } from "../data/geography-g1.js";
 import { GEO_G2 } from "../data/geography-g2.js";
@@ -315,6 +316,8 @@ function renderNotesView(container) {
   container.querySelectorAll("[data-sim-slot]").forEach((slot) => {
     mountSimulator(slot, slot.dataset.simSlot);
   });
+
+  enhanceReader(container);
 
   container.querySelectorAll("[data-sf]").forEach((btn) => {
     btn.addEventListener("click", () => {
